@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no"
+  />
+  <title>Прогулка 17 марта</title>
+  <meta name="theme-color" content="#111111" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: #000;
+      color: #fff;
+    }
+
+    body {
+      position: relative;
+    }
+
+    .bg {
+      position: fixed;
+      inset: 0;
+      background: url("1.jpeg") center center / cover no-repeat;
+      transform: scale(1.03);
+      z-index: 0;
+    }
+
+    .bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.18), rgba(0,0,0,0.28)),
+        linear-gradient(to top, rgba(0,0,0,0.14), rgba(0,0,0,0.08));
+    }
+
+    .floating {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .emoji {
+      position: absolute;
+      top: -10vh;
+      font-size: clamp(18px, 3vw, 28px);
+      opacity: 0.95;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
+      user-select: none;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(360deg);
+        opacity: 0.95;
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 2;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        calc(env(safe-area-inset-top, 0px) + 20px)
+        18px
+        calc(env(safe-area-inset-bottom, 0px) + 20px);
+    }
+
+    .card {
+      width: min(92vw, 470px);
+      max-height: 88dvh;
+      overflow: auto;
+      padding: 28px 22px;
+      border-radius: 28px;
+      background: rgba(15, 15, 15, 0.30);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow:
+        0 10px 35px rgba(0,0,0,0.32),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+      text-align: center;
+      animation: showCard 1.1s ease;
+    }
+
+    @keyframes showCard {
+      from {
+        transform: translateY(18px) scale(0.98);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    .mini {
+      font-size: 13px;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.86);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(30px, 7vw, 46px);
+      line-height: 1.05;
+      font-weight: 800;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    }
+
+    .name {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .text {
+      font-size: clamp(17px, 4.2vw, 21px);
+      line-height: 1.65;
+      margin: 0 0 18px;
+      text-shadow: 0 3px 12px rgba(0,0,0,0.35);
+    }
+
+    .quote {
+      margin: 18px 0 0;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      font-size: clamp(14px, 3.7vw, 16px);
+      line-height: 1.6;
+      color: rgba(255,255,255,0.96);
+      text-shadow: 0 2px 8px rgba(0,0,0,0.28);
+    }
+
+    .date-badge {
+      margin: 20px auto 0;
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.20);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+
+    .music-btn {
+      margin-top: 20px;
+      border: none;
+      outline: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111;
+      background: rgba(255,255,255,0.95);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .music-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .sparkle {
+      display: inline-block;
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.08); opacity: 0.9; }
+    }
+
+    @media (max-width: 430px) {
+      .card {
+        width: 92vw;
+        padding: 24px 18px;
+        border-radius: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <div class="floating" id="floating"></div>
+
+  <div class="wrap">
+    <div class="card">
+      <div class="mini">17 марта</div>
+      <h1><span class="sparkle">Прогулка</span></h1>
+      <div class="name">Шырайлым</div>
+
+      <p class="text">
+        17 марта — хороший день, чтобы просто выйти из суеты,
+        пройтись, поймать красивый вечер, спокойно поговорить
+        и сделать этот день по-настоящему лёгким и запоминающимся.
+      </p>
+
+      <p class="text">
+        Поэтому план такой:
+        <strong>17 марта у нас прогулка.</strong>
+        Без лишнего шума, без спешки —
+        просто приятный вечер, хорошее настроение и красивые моменты.
+      </p>
+
+      <div class="quote">
+        «В каждой прогулке с природой человек получает гораздо больше, чем ищет.»<br>
+        — Джон Мьюр
+      </div>
+
+      <div class="date-badge">Встречаемся 17 марта ✨</div>
+
+      <br>
+
+      <button class="music-btn" id="musicBtn">Включить атмосферу 🎶</button>
+      <div class="hint">На iPhone музыка включается после первого касания</div>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop playsinline webkit-playsinline preload="auto">
+    <source src="Dancin.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const floating = document.getElementById("floating");
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    const items = ["🐶", "🐱", "🔥", "⭐", "✨", "🐾"];
+    const amount = 28;
+
+    function createEmoji() {
+      const el = document.createElement("div");
+      el.className = "emoji";
+      el.innerText = items[Math.floor(Math.random() * items.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.animationDuration = (8 + Math.random() * 8) + "s";
+      el.style.animationDelay = (Math.random() * 8) + "s";
+      el.style.setProperty("--drift", ((Math.random() * 120) - 60) + "px");
+      el.style.fontSize = (18 + Math.random() * 14) + "px";
+      floating.appendChild(el);
+    }
+
+    for (let i = 0; i < amount; i++) {
+      createEmoji();
+    }
+
+    async function startMusic() {
+      try {
+        music.volume = 0.9;
+        await music.play();
+        musicBtn.textContent = "Музыка играет 🎵";
+        musicBtn.style.opacity = "0.88";
+      } catch (e) {
+        musicBtn.textContent = "Нажми ещё раз для музыки 🎶";
+      }
+    }
+
+    musicBtn.addEventListener("click", startMusic, { passive: true });
+
+    document.addEventListener("touchstart", () => {
+      if (music.paused) {
+        startMusic();
+      }
+    }, { passive: true, once: true });
+
+    document.addEventListener("click", () => {
+      if (music.paused) {
+        startMusic();
+      }
+    }, { passive: true, once: true });
+  </script>
+</body>
+</html>
